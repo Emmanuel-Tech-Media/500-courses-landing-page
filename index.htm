@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Offer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: #fff;
+    }
+    .container {
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 40px 20px;
+      background: #fff;
+      color: #333;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    h1 {
+      font-size: 32px;
+      color: #222;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: #555;
+    }
+    .icons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+    .icon-box {
+      text-align: center;
+      width: 120px;
+    }
+    .icon-box i {
+      font-size: 40px;
+      color: #2575fc;
+      margin-bottom: 10px;
+    }
+    .icon-box span {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #444;
+    }
+    .countdown {
+      font-size: 26px;
+      font-weight: bold;
+      margin: 30px 0;
+      color: #e63946;
+    }
+    .btn {
+      background: #f58220;
+      color: white;
+      padding: 15px 30px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 20px;
+      display: inline-block;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #d96a14;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔥 Lifetime Access to 500+ Courses</h1>
+    <p>Learn Design, Marketing, Tech, Blogging, Video Editing and more — all for just <b>₦5,900</b>. One-time payment, lifetime access!</p>
+    
+    <!-- Icons Section -->
+    <div class="icons">
+      <div class="icon-box">
+        <i class="fas fa-paint-brush"></i>
+        <span>Design</span>
+      </div>
+      <div class="icon-box">
+        <i class="fas fa-bullhorn"></i>
+        <span>Marketing</span>
+      </div>
+      <div class="icon-box">
+        <i class="fas fa-laptop-code"></i>
+        <span>Tech</span>
+      </div>
+      <div class="icon-box">
+        <i class="fas fa-pen-nib"></i>
+        <span>Blogging</span>
+      </div>
+      <div class="icon-box">
+        <i class="fas fa-video"></i>
+        <span>Video Editing</span>
+      </div>
+    </div>
+
+    <!-- Countdown -->
+    <div class="countdown" id="countdown">Offer ends in: 48:00:00</div>
+
+    <!-- Flutterwave Payment Button -->
+    <a href="https://flutterwave.com/pay/7egkplpx9pox" target="_blank" class="btn">
+      Pay with Flutterwave
+    </a>
+  </div>
+
+  <script>
+    // Countdown Timer (48 hours)
+    let countdownElement = document.getElementById("countdown");
+    let countDownDate = new Date().getTime() + (48 * 60 * 60 * 1000); // 48 hours
+
+    let timer = setInterval(function() {
+      let now = new Date().getTime();
+      let distance = countDownDate - now;
+
+      let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownElement.innerHTML = "Offer ends in: " 
+        + hours.toString().padStart(2,'0') + ":" 
+        + minutes.toString().padStart(2,'0') + ":" 
+        + seconds.toString().padStart(2,'0');
+
+      if (distance < 0) {
+        clearInterval(timer);
+        countdownElement.innerHTML = "⏰ Offer has expired!";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
